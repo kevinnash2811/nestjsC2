@@ -1,0 +1,32 @@
+version: "3.5"
+
+services:
+
+  nest_12:
+    image: crm4-ns-02
+    container_name: CRM4-NS-02
+    volumes:
+      - ./:/app
+    networks:
+      - net_crm4
+    ports:
+      - 40073:40073
+
+  prometheus:
+    container_name: nestjs-app
+    image: prom/prometheus:v2.36.2
+    ports:
+      - 9090:9090
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
+    networks:
+      - net_crm4
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - 3000:3000
+
+networks:
+  net_crm4:
+    driver: bridge

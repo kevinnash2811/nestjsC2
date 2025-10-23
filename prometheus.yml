@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'crm-monitor'
+
+scrape_configs:
+
+  - job_name: prometheus
+    static_configs:
+      - targets:
+        - prometheus:9090
+
+  - job_name: 'nestjs-app'
+    scrape_interval: 5s
+    metrics_path: /api/v1/metrics
+    static_configs:
+      - targets: ['localhost:40073'] # Reemplazar con la dirección de tu servicio NestJS
